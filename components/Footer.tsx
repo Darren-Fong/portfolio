@@ -1,43 +1,48 @@
 'use client'
 
-import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa'
-import { useLanguage } from '@/context/LanguageContext'
+import { FaEnvelope, FaGithub, FaLinkedin } from 'react-icons/fa'
+import DarrenLogo from '@/components/DarrenLogo'
+import { PORTFOLIO_CONTENT } from '@/data/portfolioContent'
 
 export default function Footer() {
-  const { t } = useLanguage()
-  
+  const { contact } = PORTFOLIO_CONTENT
+
   return (
-    <footer className="bg-apple-gray-50 dark:bg-apple-gray-900 py-12">
-      <div className="container-custom">
-        <div className="flex flex-col md:flex-row justify-between items-center">
-          <p className="text-apple-gray-600 dark:text-apple-gray-400 mb-4 md:mb-0 font-light">
-            © {new Date().getFullYear()} Darren Fong. {t('footer.rights')}
+    <footer className="bg-white dark:bg-[#0a0a0c] text-[#111113] dark:text-[#f5f5f7] border-t border-black/[0.06] dark:border-white/[0.08] py-10 px-5 sm:px-8 lg:px-14">
+      <div className="container-custom flex flex-col sm:flex-row justify-between items-center gap-5">
+        <div className="flex items-center gap-3">
+          <DarrenLogo size={30} />
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            © {new Date().getFullYear()} Darren Fong · Hong Kong
           </p>
-          
-          <div className="flex space-x-6">
-            <a
-              href="https://github.com/Darren-Fong"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-apple-gray-600 dark:text-apple-gray-400 hover:text-apple-gray-900 dark:hover:text-white transition-colors duration-200"
-            >
-              <FaGithub size={20} />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/darren-fong-552188314/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-apple-gray-600 dark:text-apple-gray-400 hover:text-apple-gray-900 dark:hover:text-white transition-colors duration-200"
-            >
-              <FaLinkedin size={20} />
-            </a>
-            <a
-              href="mailto:mail@darrenfong.net"
-              className="text-apple-gray-600 dark:text-apple-gray-400 hover:text-apple-gray-900 dark:hover:text-white transition-colors duration-200"
-            >
-              <FaEnvelope size={20} />
-            </a>
-          </div>
+        </div>
+
+        <div className="flex items-center gap-5 text-zinc-500 dark:text-zinc-400">
+          <a
+            href={contact.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className="hover:text-[#111113] dark:hover:text-white transition-colors"
+          >
+            <FaGithub size={16} />
+          </a>
+          <a
+            href={contact.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className="hover:text-[#111113] dark:hover:text-white transition-colors"
+          >
+            <FaLinkedin size={16} />
+          </a>
+          <a
+            href={`mailto:${contact.email}`}
+            aria-label="Email"
+            className="hover:text-[#111113] dark:hover:text-white transition-colors"
+          >
+            <FaEnvelope size={16} />
+          </a>
         </div>
       </div>
     </footer>

@@ -12,29 +12,30 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 
+/**
+ * Automatically follows the user's device color scheme (`prefers-color-scheme`)
+ * with live updates whenever the OS switches between light and dark mode.
+ */
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>('light')
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
     setMounted(true)
-    const saved = localStorage.getItem('theme') as Theme
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-    
-    if (saved && (saved === 'light' || saved === 'dark')) {
-      setTheme(saved)
-      document.documentElement.classList.toggle('dark', saved === 'dark')
-    } else if (prefersDark) {
-      setTheme('dark')
-      document.documentElement.classList.add('dark')
-    }
+    // Clear any legacy manual override
+    localStorage.removeItem('theme')
+    document.documentElement.classList.remove('dark')
+
+    const media = window.matchMedia('(prefers-color-scheme: dark)')
+    const sync = () => setTheme(media.matches ? 'dark' : 'light')
+    sync()
+
+    media.addEventListener('change', sync)
+    return () => media.removeEventListener('change', sync)
   }, [])
 
   const toggleTheme = () => {
-    const newTheme = theme === 'light' ? 'dark' : 'light'
-    setTheme(newTheme)
-    localStorage.setItem('theme', newTheme)
-    document.documentElement.classList.toggle('dark', newTheme === 'dark')
+    // Theme is controlled automatically by device preference
   }
 
   return (

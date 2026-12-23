@@ -1,289 +1,263 @@
 'use client'
 
-import { motion } from 'framer-motion'
 import { useState } from 'react'
-import { FaGithub, FaLinkedin, FaEnvelope, FaPhone, FaMapMarkerAlt } from 'react-icons/fa'
-import { useLanguage } from '@/context/LanguageContext'
-import { usePortfolioData } from '@/hooks/usePortfolioData'
+import {
+  FaCheck,
+  FaCopy,
+  FaEnvelope,
+  FaGithub,
+  FaLinkedin,
+  FaMapMarkerAlt,
+  FaPhone,
+} from 'react-icons/fa'
+import { PORTFOLIO_CONTENT } from '@/data/portfolioContent'
 
 export default function Contact() {
-  const { t } = useLanguage()
-  const { data, loading } = usePortfolioData('contact')
+  const { contact } = PORTFOLIO_CONTENT
+  const [copied, setCopied] = useState(false)
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     subject: '',
     message: '',
   })
+  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>(
+    'idle'
+  )
 
-  const [status, setStatus] = useState('')
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contact.email)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      window.location.href = `mailto:${contact.email}`
+    }
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setStatus('sending')
-    
     try {
-      const response = await fetch('/api/contact', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       })
-
-      if (response.ok) {
+      if (res.ok) {
         setStatus('success')
         setFormData({ name: '', email: '', subject: '', message: '' })
-        setTimeout(() => setStatus(''), 3000)
+        setTimeout(() => setStatus('idle'), 4000)
       } else {
         setStatus('error')
-        setTimeout(() => setStatus(''), 3000)
+        setTimeout(() => setStatus('idle'), 4000)
       }
-    } catch (error) {
-      console.error('Error sending message:', error)
+    } catch {
       setStatus('error')
-      setTimeout(() => setStatus(''), 3000)
+      setTimeout(() => setStatus('idle'), 4000)
     }
   }
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    })
-  }
-
-  if (loading) {
-    return (
-      <section className="section-padding bg-white dark:bg-gray-900 pt-24">
-        <div className="container-custom text-center">
-          <div className="text-2xl font-bold text-gray-500">Loading contact info...</div>
-        </div>
-      </section>
-    )
-  }
-
-  const contactInfo = [
-    {
-      icon: <FaEnvelope />,
-      label: t('contact.emailLabel'),
-      value: data?.email || '',
-      href: data?.email ? `mailto:${data.email}` : null,
-    },
-    {
-      icon: <FaPhone />,
-      label: t('contact.phone'),
-      value: data?.phone || '',
-      href: data?.phone ? `tel:${data.phone}` : null,
-    },
-    {
-      icon: <FaMapMarkerAlt />,
-      label: t('contact.location'),
-      value: data?.location || '',
-      href: null,
-    },
-  ].filter(item => item.value) // Only show items with values
-
-  const socialLinks = [
-    {
-      icon: <FaGithub size={28} />,
-      label: 'GitHub',
-      href: data?.github || '',
-    },
-    {
-      icon: <FaLinkedin size={28} />,
-      label: 'LinkedIn',
-      href: data?.linkedin || '',
-    },
-  ].filter(item => item.href) // Only show items with links
-
   return (
-    <section className="section-padding bg-apple-gray-50 dark:bg-apple-gray-900 pt-24">
+    <section
+      id="contact"
+      className="section-padding bg-white dark:bg-[#0a0a0c] text-[#111113] dark:text-[#f5f5f7] border-t border-black/[0.06] dark:border-white/[0.07]"
+    >
       <div className="container-custom">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="text-5xl font-semibold text-center mb-6 text-apple-gray-900 dark:text-white tracking-tight">
-            {t('contact.title')}
-          </h2>
-          <p className="text-center text-apple-gray-600 dark:text-apple-gray-400 mb-16 max-w-2xl mx-auto text-xl font-light">
-            {t('contact.subtitle')}
-          </p>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {/* Contact Information */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* Left: Direct Contact Details */}
+          <div className="lg:col-span-5 space-y-8">
             <div>
-              <h3 className="text-3xl font-semibold mb-8 text-apple-gray-900 dark:text-white">
-                {t('contact.info')}
-              </h3>
-              
-              <div className="space-y-6 mb-12">
-                {contactInfo.map((info, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                    viewport={{ once: true }}
-                    className="flex items-center gap-4"
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400 mb-2">
+                06 / Contact
+              </p>
+              <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-4">
+                Get in touch.
+              </h2>
+              <p className="text-base text-zinc-600 dark:text-zinc-400 font-light">
+                Reach out for collaborations, student tech events, MUN, or projects.
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-3 p-4 rounded-2xl bg-[#f5f5f7] dark:bg-[#141417] border border-black/[0.08] dark:border-white/[0.09]">
+                <div className="flex items-center gap-3 min-w-0">
+                  <FaEnvelope className="text-zinc-400 flex-shrink-0" size={14} />
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="text-sm font-medium truncate hover:underline"
                   >
-                    <div className="text-2xl text-apple-gray-600 dark:text-apple-gray-400">
-                      {info.icon}
-                    </div>
-                    <div>
-                      <p className="text-sm text-apple-gray-500 dark:text-apple-gray-500 font-light">
-                        {info.label}
-                      </p>
-                      {info.href ? (
-                        <a
-                          href={info.href}
-                          className="text-apple-gray-900 dark:text-white hover:text-apple-gray-600 dark:hover:text-apple-gray-300 transition-colors"
-                        >
-                          {info.value}
-                        </a>
-                      ) : (
-                        <p className="text-apple-gray-900 dark:text-white">
-                          {info.value}
-                        </p>
-                      )}
-                    </div>
-                  </motion.div>
-                ))}
+                    {contact.email}
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f5f5f7] dark:bg-white/[0.07] text-xs font-medium flex-shrink-0 hover:opacity-80"
+                >
+                  {copied ? (
+                    <>
+                      <FaCheck size={10} />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <FaCopy size={10} />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
               </div>
 
-              <h3 className="text-3xl font-semibold mb-8 text-apple-gray-900 dark:text-white">
-                {t('contact.connect')}
-              </h3>
-              
-              <div className="flex gap-4">
-                {socialLinks.map((social, index) => (
-                  <motion.a
-                    key={index}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    initial={{ opacity: 0, scale: 0.5 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                    viewport={{ once: true }}
-                    whileHover={{ scale: 1.05 }}
-                    className="w-14 h-14 rounded-full bg-apple-gray-100 dark:bg-apple-gray-800 text-apple-gray-900 dark:text-white flex items-center justify-center hover:bg-apple-gray-200 dark:hover:bg-apple-gray-700 transition-all duration-200"
-                  >
-                    {social.icon}
-                  </motion.a>
-                ))}
+              <div className="flex items-center gap-3 p-4 rounded-2xl bg-[#f5f5f7] dark:bg-[#141417] border border-black/[0.08] dark:border-white/[0.09]">
+                <FaPhone className="text-zinc-400 flex-shrink-0" size={14} />
+                <a
+                  href={`tel:${contact.phone.replace(/\s+/g, '')}`}
+                  className="text-sm font-medium hover:underline"
+                >
+                  {contact.phone}
+                </a>
+              </div>
+
+              <div className="flex items-center gap-3 p-4 rounded-2xl bg-[#f5f5f7] dark:bg-[#141417] border border-black/[0.08] dark:border-white/[0.09]">
+                <FaMapMarkerAlt className="text-zinc-400 flex-shrink-0" size={14} />
+                <span className="text-sm font-medium">{contact.location}</span>
               </div>
             </div>
 
-            {/* Contact Form */}
-            <div>
-              <form onSubmit={handleSubmit} className="card">
-                <div className="mb-6">
-                  <label
-                    htmlFor="name"
-                    className="block text-sm font-medium mb-2 text-apple-gray-900 dark:text-white"
-                  >
-                    {t('contact.name')}
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 rounded-xl bg-white dark:bg-apple-gray-800 text-apple-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-apple-gray-400 dark:focus:ring-apple-gray-600"
-                  />
-                </div>
-
-                <div className="mb-6">
-                  <label
-                    htmlFor="email"
-                    className="block text-sm font-medium mb-2 text-apple-gray-900 dark:text-white"
-                  >
-                    {t('contact.email')}
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 rounded-xl bg-white dark:bg-apple-gray-800 text-apple-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-apple-gray-400 dark:focus:ring-apple-gray-600"
-                  />
-                </div>
-
-                <div className="mb-6">
-                  <label
-                    htmlFor="subject"
-                    className="block text-sm font-medium mb-2 text-apple-gray-900 dark:text-white"
-                  >
-                    {t('contact.subject')}
-                  </label>
-                  <input
-                    type="text"
-                    id="subject"
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 rounded-xl bg-white dark:bg-apple-gray-800 text-apple-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-apple-gray-400 dark:focus:ring-apple-gray-600"
-                  />
-                </div>
-
-                <div className="mb-8">
-                  <label
-                    htmlFor="message"
-                    className="block text-sm font-medium mb-2 text-apple-gray-900 dark:text-white"
-                  >
-                    {t('contact.message')}
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                    rows={5}
-                    className="w-full px-4 py-3 rounded-xl bg-white dark:bg-apple-gray-800 text-apple-gray-900 dark:text-white resize-none focus:outline-none focus:ring-2 focus:ring-apple-gray-400 dark:focus:ring-apple-gray-600"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={status === 'sending'}
-                  className="w-full btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {status === 'sending' ? t('contact.sending') : t('contact.send')}
-                </button>
-
-                {status === 'success' && (
-                  <motion.p
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="mt-4 text-green-600 dark:text-green-400 text-center"
-                  >
-                    {t('contact.success')}
-                  </motion.p>
-                )}
-                
-                {status === 'error' && (
-                  <motion.p
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="mt-4 text-red-600 dark:text-red-400 text-center"
-                  >
-                    Failed to send message. Please try again.
-                  </motion.p>
-                )}
-              </form>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={contact.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white dark:bg-[#141417] border border-black/10 dark:border-white/15 text-xs font-medium hover:border-black/40 dark:hover:border-white/40 transition-colors"
+              >
+                <FaGithub size={14} />
+                <span>github.com/darren-fong</span>
+              </a>
+              <a
+                href={contact.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white dark:bg-[#141417] border border-black/10 dark:border-white/15 text-xs font-medium hover:border-black/40 dark:hover:border-white/40 transition-colors"
+              >
+                <FaLinkedin size={14} />
+                <span>linkedin.com/in/darrenfongtw</span>
+              </a>
             </div>
           </div>
-        </motion.div>
+
+          {/* Right: Clean Form */}
+          <form
+            onSubmit={handleSubmit}
+            className="lg:col-span-7 rounded-3xl bg-[#f5f5f7] dark:bg-[#141417] border border-black/[0.08] dark:border-white/[0.09] p-7 sm:p-9 space-y-5"
+          >
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label
+                  htmlFor="contact-name"
+                  className="block text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2"
+                >
+                  Name
+                </label>
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  required
+                  value={formData.name}
+                  onChange={(e) =>
+                    setFormData((p) => ({ ...p, name: e.target.value }))
+                  }
+                  placeholder="Your name"
+                  className="w-full px-4 py-3 rounded-xl bg-[#f5f5f7] dark:bg-[#0a0a0c] border border-black/[0.08] dark:border-white/[0.1] text-sm focus:outline-none focus:border-black/40 dark:focus:border-white/40"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-email"
+                  className="block text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2"
+                >
+                  Email
+                </label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  required
+                  value={formData.email}
+                  onChange={(e) =>
+                    setFormData((p) => ({ ...p, email: e.target.value }))
+                  }
+                  placeholder="you@example.com"
+                  className="w-full px-4 py-3 rounded-xl bg-[#f5f5f7] dark:bg-[#0a0a0c] border border-black/[0.08] dark:border-white/[0.1] text-sm focus:outline-none focus:border-black/40 dark:focus:border-white/40"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-subject"
+                className="block text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2"
+              >
+                Subject
+              </label>
+              <input
+                id="contact-subject"
+                name="subject"
+                type="text"
+                required
+                value={formData.subject}
+                onChange={(e) =>
+                  setFormData((p) => ({ ...p, subject: e.target.value }))
+                }
+                placeholder="What is this about?"
+                className="w-full px-4 py-3 rounded-xl bg-[#f5f5f7] dark:bg-[#0a0a0c] border border-black/[0.08] dark:border-white/[0.1] text-sm focus:outline-none focus:border-black/40 dark:focus:border-white/40"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-message"
+                className="block text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2"
+              >
+                Message
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows={4}
+                required
+                value={formData.message}
+                onChange={(e) =>
+                  setFormData((p) => ({ ...p, message: e.target.value }))
+                }
+                placeholder="Write your message..."
+                className="w-full px-4 py-3 rounded-xl bg-[#f5f5f7] dark:bg-[#0a0a0c] border border-black/[0.08] dark:border-white/[0.1] text-sm resize-none focus:outline-none focus:border-black/40 dark:focus:border-white/40"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={status === 'sending'}
+              className="w-full btn-primary disabled:opacity-50"
+            >
+              {status === 'sending' ? 'Sending...' : 'Send Message'}
+            </button>
+
+            {status === 'success' && (
+              <p className="text-xs text-emerald-600 dark:text-emerald-400 text-center">
+                Sent! I&apos;ll get back to you soon.
+              </p>
+            )}
+            {status === 'error' && (
+              <p className="text-xs text-red-600 dark:text-red-400 text-center">
+                Could not send right now — please email {contact.email} directly.
+              </p>
+            )}
+          </form>
+        </div>
       </div>
     </section>
   )

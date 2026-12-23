@@ -92,19 +92,26 @@ export interface PortfolioData {
 export const defaultData: PortfolioData = {
   hero: {
     name: 'Darren Fong',
-    nameZh: '方俊賢',
-    title: 'Student | Developer | Problem Solver',
-    titleZh: '學生 | 開發者 | 問題解決者',
-    description: 'Passionate about technology, competitive programming, and making a difference through innovation.',
-    descriptionZh: '熱衷於科技、競賽程式設計，並透過創新帶來改變。',
+    nameZh: '方子維',
+    title: 'F5 Student, Ying Wa College',
+    titleZh: '英華書院中五學生',
+    description:
+      'Building assistive iOS apps, automatic flood-defence hardware, and student tech communities across Hong Kong.',
+    descriptionZh:
+      '來自香港英華書院的學生開發者，專注於軟件工程、硬件發明及學生科技社群。',
   },
   about: {
-    intro: 'I\'m a dedicated student with a passion for technology and innovation. My journey in the world of technology has been driven by curiosity and a desire to create meaningful solutions to real-world problems.',
-    introZh: '我是一名充滿熱情的學生，對科技和創新充滿熱愛。我在科技領域的旅程源於好奇心，以及創造有意義解決方案的渴望。',
-    journey: 'Throughout my academic journey, I\'ve participated in various competitions, earned certifications, and worked on diverse projects that have helped me develop both technical and soft skills. I\'m constantly learning and exploring new technologies to expand my knowledge and capabilities.',
-    journeyZh: '在學術旅程中，我參加了各種競賽，獲得了認證，並參與了多元化的專案，這些經歷幫助我發展了技術和軟技能。我不斷學習和探索新技術，以擴展我的知識和能力。',
-    beyond: 'Beyond academics, I\'m actively involved in organisations and initiatives that align with my interests and values. I believe in continuous growth, collaboration, and making a positive impact in my community.',
-    beyondZh: '除了學術之外，我積極參與符合我興趣和價值觀的組織和倡議。我相信持續成長、協作，並在社區中產生積極影響。',
+    intro:
+      "I'm Darren Fong, a Form 5 student at Ying Wa College in Hong Kong.",
+    introZh: '我是 Darren Fong，香港英華書院中五學生。',
+    journey:
+      'Recognised as a Conrad Innovator (2025), IEIG Geneva Bronze Medalist (2026), and Spatial Computing Overall Champion (2025).',
+    journeyZh:
+      '曾獲日內瓦國際發明展銅獎（2026）、Conrad Innovator（2025）及空間計算應用挑戰賽全場總冠軍（2025）。',
+    beyond:
+      'Serving as President of HKJSTU, former Chairman of Ying Wa College I.T. & Computer Society, and MUN committee chair.',
+    beyondZh:
+      '現任香港聯校科技聯盟（HKJSTU）主席、前英華書院資訊科技學會主席，並積極參與模擬聯合國。',
   },
   projects: [],
   competitions: {
@@ -115,11 +122,11 @@ export const defaultData: PortfolioData = {
   skills: [],
   organizations: [],
   contact: {
-    email: 'darren.fong@example.com',
-    phone: '+852 9123 4567',
+    email: 'mail@darrenfong.net',
+    phone: '+852 9067 8933',
     location: 'Hong Kong',
     locationZh: '香港',
-    github: 'https://github.com/Darren-Fong',
-    linkedin: 'https://linkedin.com/in/darren-fong',
+    github: 'https://github.com/darren-fong',
+    linkedin: 'https://linkedin.com/in/darrenfongtw',
   },
 }

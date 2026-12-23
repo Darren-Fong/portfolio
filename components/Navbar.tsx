@@ -3,108 +3,83 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { FaBars, FaTimes, FaSun, FaMoon } from 'react-icons/fa'
-import { useLanguage } from '@/context/LanguageContext'
-import { useTheme } from '@/context/ThemeContext'
+import { motion, useScroll } from 'framer-motion'
+import { FaBars, FaTimes } from 'react-icons/fa'
+import DarrenLogo from '@/components/DarrenLogo'
+
+const NAV_ITEMS = [
+  { id: 'about', name: 'About', href: '/about' },
+  { id: 'projects', name: 'Projects', href: '/projects' },
+  { id: 'competitions', name: 'Honours', href: '/competitions' },
+  { id: 'organisations', name: 'Leadership', href: '/organisations' },
+  { id: 'gallery', name: 'Media', href: '/#gallery' },
+  { id: 'contact', name: 'Contact', href: '/contact' },
+]
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const pathname = usePathname()
-  const { t } = useLanguage()
-  const { theme, toggleTheme, mounted } = useTheme()
-
-  const navItems = [
-    { name: t('nav.home'), href: '/' },
-    { name: t('nav.about'), href: '/about' },
-    { name: t('nav.projects'), href: '/projects' },
-    { name: t('nav.competitions'), href: '/competitions' },
-    { name: t('nav.education'), href: '/education' },
-    { name: t('nav.skills'), href: '/skills' },
-    { name: t('nav.organisations'), href: '/organisations' },
-    { name: t('nav.contact'), href: '/contact' },
-  ]
+  const { scrollYProgress } = useScroll()
+  const isHome = pathname === '/'
 
   return (
-    <nav className="fixed w-full bg-white/80 dark:bg-black/80 backdrop-blur-xl z-50">
-      <div className="container-custom">
-        <div className="flex justify-between items-center h-16">
-          <Link href="/" className="text-2xl font-semibold text-apple-gray-900 dark:text-white tracking-tight">
-            Portfolio
-          </Link>
+    <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-[#0a0a0c]/90 border-b border-black/[0.06] dark:border-white/[0.07]">
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: scrollYProgress }}
+        className="absolute bottom-0 left-0 right-0 h-[1.5px] origin-left bg-[#111113] dark:bg-white will-change-transform pointer-events-none"
+      />
+      <div className="container-custom px-5 sm:px-8 lg:px-14 h-16 flex items-center justify-between">
+        <Link
+          href="/"
+          aria-label="Darren Fong — Home"
+          className="inline-flex items-center gap-3 text-[#111113] dark:text-white hover:opacity-75 transition-opacity"
+        >
+          <DarrenLogo size={34} />
+          <span className="font-display font-semibold text-sm tracking-tight">
+            Darren Fong
+          </span>
+        </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-8">
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className={`text-sm text-apple-gray-600 dark:text-apple-gray-300 hover:text-apple-gray-900 dark:hover:text-white transition-colors duration-200 ${
-                  pathname === item.href ? 'text-apple-gray-900 dark:text-white font-medium' : ''
-                }`}
-              >
-                {item.name}
-              </Link>
-            ))}
-            
-            {/* Theme Toggle */}
-            {mounted && (
-              <button
-                onClick={toggleTheme}
-                className="p-2 rounded-full hover:bg-apple-gray-100 dark:hover:bg-apple-gray-800 transition-colors"
-                aria-label="Toggle theme"
-              >
-                {theme === 'light' ? (
-                  <FaMoon className="text-apple-gray-600 dark:text-apple-gray-300" size={18} />
-                ) : (
-                  <FaSun className="text-apple-gray-600 dark:text-apple-gray-300" size={18} />
-                )}
-              </button>
-            )}
-          </div>
-
-          {/* Mobile menu button */}
-          <div className="flex lg:hidden items-center gap-3">
-            {mounted && (
-              <button
-                onClick={toggleTheme}
-                className="p-2 rounded-full hover:bg-apple-gray-100 dark:hover:bg-apple-gray-800 transition-colors"
-                aria-label="Toggle theme"
-              >
-                {theme === 'light' ? (
-                  <FaMoon className="text-apple-gray-600 dark:text-apple-gray-300" size={18} />
-                ) : (
-                  <FaSun className="text-apple-gray-600 dark:text-apple-gray-300" size={18} />
-                )}
-              </button>
-            )}
-
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="text-apple-gray-600 dark:text-apple-gray-300"
+        {/* Desktop Nav */}
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
+          {NAV_ITEMS.map((item) => (
+            <Link
+              key={item.id}
+              href={isHome ? `/#${item.id}` : item.href}
+              className="text-sm text-zinc-600 dark:text-zinc-400 hover:text-[#111113] dark:hover:text-white transition-colors"
             >
-              {isOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
-            </button>
-          </div>
-        </div>
+              {item.name}
+            </Link>
+          ))}
+        </nav>
 
-        {/* Mobile Navigation */}
-        {isOpen && (
-          <div className="lg:hidden pb-4">
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className={`block py-3 text-sm text-apple-gray-600 dark:text-apple-gray-300 hover:text-apple-gray-900 dark:hover:text-white transition-colors duration-200 ${
-                  pathname === item.href ? 'text-apple-gray-900 dark:text-white font-medium' : ''
-                }`}
-                onClick={() => setIsOpen(false)}
-              >
-                {item.name}
-              </Link>
-            ))}
-          </div>
-        )}
+        {/* Mobile Menu Button */}
+        <button
+          type="button"
+          onClick={() => setIsOpen((v) => !v)}
+          aria-label="Toggle menu"
+          className="md:hidden p-2 text-zinc-700 dark:text-zinc-200"
+        >
+          {isOpen ? <FaTimes size={18} /> : <FaBars size={18} />}
+        </button>
       </div>
-    </nav>
+
+      {/* Mobile Drawer */}
+      {isOpen && (
+        <div className="md:hidden bg-white dark:bg-[#0a0a0c] border-t border-black/[0.06] dark:border-white/[0.08] px-6 py-4 space-y-3">
+          {NAV_ITEMS.map((item) => (
+            <Link
+              key={item.id}
+              href={isHome ? `/#${item.id}` : item.href}
+              onClick={() => setIsOpen(false)}
+              className="block text-sm text-zinc-700 dark:text-zinc-300 py-1"
+            >
+              {item.name}
+            </Link>
+          ))}
+        </div>
+      )}
+    </header>
   )
 }
