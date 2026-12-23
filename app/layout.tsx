@@ -27,9 +27,9 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Darren Fong — Student Developer',
+  title: 'Darren Fong',
   description:
-    'Darren Fong — Student Developer, Conrad Innovator, IEIG Geneva Bronze Medalist, HKUST I.ELITE Scholar, and HKU Academy for the Talented Member from Hong Kong.',
+    'Darren Fong',
 }
 
 export default function RootLayout({
