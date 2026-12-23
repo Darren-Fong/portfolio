@@ -143,8 +143,10 @@ export const PORTFOLIO_CONTENT = {
       year: '2025',
       badge: 'Published on App Store',
       description:
-        'Companion iPhone and iPad game published on the Apple App Store for Vitalis under the JA HK Company Programme, highlighting endangered animals and environmental challenges.',
+        'Companion iPad and iPhone app published on the Apple App Store for Vitalis under the JA HK Company Programme — featuring the VitaQuest board game calculator, summary dashboard, and Vitalis AI sustainability assistant.',
       technologies: ['iOS / iPadOS', 'App Store'],
+      image: '/media/project-vitalis-app.jpg',
+      imagePosition: '50% 12%',
       liveUrl:
         'https://apps.apple.com/us/search?term=Vitalis%20Tsz%20Wai%20Darren%20FONG',
       liveLabel: 'App Store',
